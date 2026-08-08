@@ -78,7 +78,7 @@ for column in numeric_columns_to_convert:
 # ============================================================
 
 categorical_columns = reference_data.select_dtypes(
-    include="object"
+    include=["object", "string", "category"]
 ).columns.tolist()
 
 
@@ -243,16 +243,7 @@ defaults = {}
 
 for column in reference_data.columns:
 
-    if reference_data[column].dtype == "object":
-
-        mode = reference_data[column].mode()
-
-        if len(mode) > 0:
-            defaults[column] = mode.iloc[0]
-        else:
-            defaults[column] = "None"
-
-    else:
+    if pd.api.types.is_numeric_dtype(reference_data[column]):
 
         median = reference_data[column].median()
 
@@ -260,6 +251,15 @@ for column in reference_data.columns:
             median = 0
 
         defaults[column] = median
+
+    else:
+
+        mode = reference_data[column].mode()
+
+        if len(mode) > 0:
+            defaults[column] = mode.iloc[0]
+        else:
+            defaults[column] = "None"
 
 
 # ============================================================
