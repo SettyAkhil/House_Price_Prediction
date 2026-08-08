@@ -6,6 +6,10 @@ The final application uses **Lasso Regression** and is deployed through a Flask 
 
 ---
 
+## 🌐 Live Demo
+
+🚀 **[Try the House Price Prediction App](https://house-price-prediction-six-virid.vercel.app/)**
+
 ## 📌 Project Overview
 
 House prices depend on multiple factors such as:
